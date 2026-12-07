@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: springboot-demo
+  profiles:
+    active: dev
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  charset:
+    console: UTF-8

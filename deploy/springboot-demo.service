@@ -1,0 +1,18 @@
+[Unit]
+Description=Spring Boot Demo
+After=network.target
+
+[Service]
+Type=simple
+User=springboot
+Group=springboot
+WorkingDirectory=/opt/springboot-demo/app
+Environment=SPRING_PROFILES_ACTIVE=prod
+EnvironmentFile=/etc/springboot-demo.env
+ExecStart=/usr/bin/java -Xms256m -Xmx768m -jar /opt/springboot-demo/app/app.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
